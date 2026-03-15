@@ -1,0 +1,37 @@
+
+class SPDnet(nn.Module):
+    def __init__(self):
+        super(__class__, self).__init__()
+        dim = 32 #dimension entrada (64X64)
+        dim1 = 32 #dimension en la capa BIMAP1 (16x16)
+        # classes = 2 #Parkinson y Control
+        n_out = 1
+        
+        self.bimap_down1 = spdnet.BiMap(1, 1, 64, 32) #BIMAP layer -> Channels out, channels in, dim_Spd_in, dim_spd_out
+        self.reeig1 = spdnet.ReEig()  
+        
+        self.bimap_up1 = spdnet.BiMap(1, 1, 32, 64) #BIMAP layer -> Channels out, channels in, dim_Spd_in, dim_spd_out
+        self.reeig6 = spdnet.ReEig()
+             
+        self.reeig0 = spdnet.ReEig()
+        self.logeig1 = spdnet.LogEig() #LOGEIG Layer
+        self.logeig2 = spdnet.LogEig()
+        #print(self.linear.shape)
+    
+    def forward(self, x):
+        
+        x_reg = self.reeig0(x)
+        x_log = self.logeig1(x_reg)
+        
+        #ENCODER
+        x = self.bimap_down1(x).double()
+        x = self.reeig1(x).double()
+            
+        #DECODER
+        x = self.bimap_up1(x).double()
+        x_aprox = self.reeig6(x).double()
+             
+        x_aprox_log =self.logeig2(x_aprox)
+             
+        return x_log, x_aprox, x_aprox_log
+    

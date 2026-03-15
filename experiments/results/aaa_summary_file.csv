@@ -1,0 +1,94 @@
+name,batch_size,learning_rate,epochs,loss,metrics,exec_time (s),results_path,architecture_path,weigths_path,type,description
+Naive_SPD_AE,32,0.001,50,MSE,"[mse, mae, log_distance]",30690.99,results/Naive_SPD_AE.csv,architectures/Naive_SPD_AE.txt,weigths/Naive_SPD_AE.pt,train_test,"
+Autoencoder sencillo 2BiRes down y 2BiRes up.
+Podria considerarse linea base.
+La metrica de log_distance se realiza utilizando ReEig en la entrada directamente.
+"
+CovUpSampling_SPD_AE,32,0.001,50,MSE,"[mse, mae, log_distance]",109861.176,results/CovUpSampling_SPD_AE.csv,architectures/CovUpSampling_SPD_AE.txt,weigths/CovUpSampling_SPD_AE.pt,train_test,"
+Autoencoder sencillo 2BiRes down y upsampling vectorizando el batch del embebido para obtener su matriz de covarianza.
+Podria considerarse linea base.
+La metrica de log_distance se realiza utilizando ReEig en la entrada directamente.
+"
+Naive_SPD_AE_lastBiMap,32,0.001,50,MSE,"[mse, mae, log_distance]",16402.815,results/Naive_SPD_AE_lastBiMap.csv,architectures/Naive_SPD_AE_lastBiMap.txt,weigths/Naive_SPD_AE_lastBiMap.pt,train_test,"
+Autoencoder sencillo 2BiRes down y 1BiRe up + 1BiMap solo.
+Se considera que es posible que este alterando las metricas la capa BiRe.
+Se decidio utilizar esta el reeig nada mas para cuando se va a hallar la distancia del logaritmo.
+"
+Naive_CNN_SPD_AE,32,0.001,50,MSE,"[mse, mae]",48462.671,results/Naive_CNN_SPD_AE.csv,architectures/Naive_CNN_SPD_AE.txt,weigths/Naive_CNN_SPD_AE.pt,train_test,"
+Autoencoder con de la forma: CNN_Encoder- SPD_AE -CNN_Decoder
+La forma de hacer ""upsampling"" de este es por medio de un error dado por:
+    La matriz SPD real multiplicada por la inversa de la matriz SPD aproximada de forma que
+    X_aprox = (C_aprox)_inv @ C @ X
+"
+"Naive_SPD_AE_5kfold_Xception_MSE_(64,32,16,8)",32,0.001,50,MSE,"[mse, mae, log_distance]",257309.102,"results/Naive_SPD_AE_5kfold_Xception_MSE_(64,32,16,8)/","architectures/Naive_SPD_AE_5kfold_Xception_MSE_(64,32,16,8).txt","weigths/Naive_SPD_AE_5kfold_Xception_MSE_(64,32,16,8)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_Xception_MSElog_(64,32,16,8)",32,0.001,50,MSELog,"[mse, mae, log_distance]",312073.372,"results/Naive_SPD_AE_5kfold_Xception_MSElog_(64,32,16,8)/","architectures/Naive_SPD_AE_5kfold_Xception_MSElog_(64,32,16,8).txt","weigths/Naive_SPD_AE_5kfold_Xception_MSElog_(64,32,16,8)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32,16,8)",32,0.001,50,MSE,"[mse, mae, log_distance]",337932.201,"results/Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32,16,8)/","architectures/Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32,16,8).txt","weigths/Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32,16,8)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_VGG19_MSE_(64,32,16,8)",32,0.001,50,MSE,"[mse, mae, log_distance]",154236.591,"results/Naive_SPD_AE_5kfold_VGG19_MSE_(64,32,16,8)/","architectures/Naive_SPD_AE_5kfold_VGG19_MSE_(64,32,16,8).txt","weigths/Naive_SPD_AE_5kfold_VGG19_MSE_(64,32,16,8)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_Xception_MSE_(64,32,16)",32,0.001,50,MSE,"[mse, mae, log_distance]",152884.867,"results/Naive_SPD_AE_5kfold_Xception_MSE_(64,32,16)/","architectures/Naive_SPD_AE_5kfold_Xception_MSE_(64,32,16).txt","weigths/Naive_SPD_AE_5kfold_Xception_MSE_(64,32,16)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_Xception_MSElog_(64,32,16)",32,0.001,50,MSELog,"[mse, mae, log_distance]",156564.868,"results/Naive_SPD_AE_5kfold_Xception_MSElog_(64,32,16)/","architectures/Naive_SPD_AE_5kfold_Xception_MSElog_(64,32,16).txt","weigths/Naive_SPD_AE_5kfold_Xception_MSElog_(64,32,16)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_ResNet101_MSElog_(64,32,16,8)",32,0.001,50,MSELog,"[mse, mae, log_distance]",160082.97,"results/Naive_SPD_AE_5kfold_ResNet101_MSElog_(64,32,16,8)/","architectures/Naive_SPD_AE_5kfold_ResNet101_MSElog_(64,32,16,8).txt","weigths/Naive_SPD_AE_5kfold_ResNet101_MSElog_(64,32,16,8)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32,16)",32,0.001,50,MSE,"[mse, mae, log_distance]",109332.109,"results/Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32,16)/","architectures/Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32,16).txt","weigths/Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32,16)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_ResNet101_MSElog_(64,32,16)",32,0.001,50,MSELog,"[mse, mae, log_distance]",111037.876,"results/Naive_SPD_AE_5kfold_ResNet101_MSElog_(64,32,16)/","architectures/Naive_SPD_AE_5kfold_ResNet101_MSElog_(64,32,16).txt","weigths/Naive_SPD_AE_5kfold_ResNet101_MSElog_(64,32,16)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_Xception_MSE_(64,32)",32,0.001,50,MSE,"[mse, mae, log_distance]",132034.871,"results/Naive_SPD_AE_5kfold_Xception_MSE_(64,32)/","architectures/Naive_SPD_AE_5kfold_Xception_MSE_(64,32).txt","weigths/Naive_SPD_AE_5kfold_Xception_MSE_(64,32)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_VGG19_MSElog_(64,32,16,8)",32,0.001,50,MSELog,"[mse, mae, log_distance]",159872.696,"results/Naive_SPD_AE_5kfold_VGG19_MSElog_(64,32,16,8)/","architectures/Naive_SPD_AE_5kfold_VGG19_MSElog_(64,32,16,8).txt","weigths/Naive_SPD_AE_5kfold_VGG19_MSElog_(64,32,16,8)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32)",32,0.001,50,MSE,"[mse, mae, log_distance]",86471.496,"results/Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32)/","architectures/Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32).txt","weigths/Naive_SPD_AE_5kfold_ResNet101_MSE_(64,32)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_VGG19_MSE_(64,32,16)",32,0.001,50,MSE,"[mse, mae, log_distance]",144830.546,"results/Naive_SPD_AE_5kfold_VGG19_MSE_(64,32,16)/","architectures/Naive_SPD_AE_5kfold_VGG19_MSE_(64,32,16).txt","weigths/Naive_SPD_AE_5kfold_VGG19_MSE_(64,32,16)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_VGG19_MSElog_(64,32,16)",32,0.001,50,MSELog,"[mse, mae, log_distance]",149614.14,"results/Naive_SPD_AE_5kfold_VGG19_MSElog_(64,32,16)/","architectures/Naive_SPD_AE_5kfold_VGG19_MSElog_(64,32,16).txt","weigths/Naive_SPD_AE_5kfold_VGG19_MSElog_(64,32,16)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32,16,8)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_Xception_MSELog_(64,32)",32,0.001,50,MSELog,"[mse, mae, log_distance]",132210.658,"results/Naive_SPD_AE_5kfold_Xception_MSELog_(64,32)/","architectures/Naive_SPD_AE_5kfold_Xception_MSELog_(64,32).txt","weigths/Naive_SPD_AE_5kfold_Xception_MSELog_(64,32)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_VGG19_MSE_(64,32)",32,0.001,50,MSE,"[mse, mae, log_distance]",122968.369,"results/Naive_SPD_AE_5kfold_VGG19_MSE_(64,32)/","architectures/Naive_SPD_AE_5kfold_VGG19_MSE_(64,32).txt","weigths/Naive_SPD_AE_5kfold_VGG19_MSE_(64,32)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_ResNet101_MSELog_(64,32)",32,0.001,50,MSELog,"[mse, mae, log_distance]",87223.421,"results/Naive_SPD_AE_5kfold_ResNet101_MSELog_(64,32)/","architectures/Naive_SPD_AE_5kfold_ResNet101_MSELog_(64,32).txt","weigths/Naive_SPD_AE_5kfold_ResNet101_MSELog_(64,32)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32)Son las dimensiones del encoder
+    "
+"Naive_SPD_AE_5kfold_VGG19_MSELog_(64,32)",32,0.001,50,MSELog,"[mse, mae, log_distance]",124685.013,"results/Naive_SPD_AE_5kfold_VGG19_MSELog_(64,32)/","architectures/Naive_SPD_AE_5kfold_VGG19_MSELog_(64,32).txt","weigths/Naive_SPD_AE_5kfold_VGG19_MSELog_(64,32)/",5kfold,"
+    Autoencoder sencillo 3BiRes down y 3BiRe up solo.
+    (64,32)Son las dimensiones del encoder
+    "
